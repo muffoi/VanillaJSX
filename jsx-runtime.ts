@@ -57,12 +57,14 @@ export const JSXRuntime = {
 
 const PropPlugins: JSXPropertyPlugin[] = [
     {
+        // Event handlers
         filter: key => /^on:[A-z]+$/.test(key),
         assign(element, key, value) {
             element.addEventListener(key.match(/^on:([A-z]+)$/)?.[1] as string, value);
         }
     },
     {
+        // Object-based styles
         filter: key => key === "style",
         assign(element, _key, value) {
             for(let prop in value) {

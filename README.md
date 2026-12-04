@@ -27,18 +27,17 @@ Add the following to your `tsconfig.json`,
     "jsx": "react",
     "jsxFactory": "JSXRuntime.factory",
     "jsxFragmentFactory": "JSXRuntime.fragment"
-  }
+  },
+  "include": ["./jsx.d.ts"]
 }
 ```
 
-import `JSXRuntime` from your local copy of `jsx-runtime.js` to global scope,
+and import `JSXRuntime` from your local copy of `jsx-runtime.js` to global scope.
 
 ```js
 import { JSXRuntime } from "./jsx-runtime.js";
-window/* or global */.JSXRuntime = JSXRuntime;
+globalThis.JSXRuntime = JSXRuntime;
 ```
-
-and include `jsx.d.ts` in your `tsconfig.json`.
 
 ---
 

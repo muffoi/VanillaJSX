@@ -31,9 +31,14 @@ declare namespace JSX {
         >]: HTMLElementTagNameMap[K][A];
     }
 
-    type IntrinsicElementBase<K extends TagName> = ElementChildrenAttribute & {
-        [E in keyof HTMLElementEventMap as `on:${E}`]: (this: HTMLElementTagNameMap[K], event: HTMLElementEventMap[E]) => void;
-    } & { style: Partial<CSSStyleDeclaration> };
+    // Element attribute extensions
+    type IntrinsicElementBase<K extends TagName> = 
+        // Children attribute
+        ElementChildrenAttribute
+        // Event handlers
+        & { [E in keyof HTMLElementEventMap as `on:${E}`]: (this: HTMLElementTagNameMap[K], event: HTMLElementEventMap[E]) => void; }
+        // Object-based styles
+        & { style: Partial<Omit<CSSStyleDeclaration, "length" | "parentRule">> }
 
     /** Component function type */
     interface Component<P extends Record<string, any> = {}> {
